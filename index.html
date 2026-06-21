@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Backhead · 脑后</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1B1322; --bg2:#241830; --surface:#2C1E3A;
+    --paper:#EFE6F0; --muted:#A492B0; --faint:#473651;
+    --purple:#C49BEC; --purple-deep:#9466C9; --purple-soft:rgba(196,155,236,.16);
+    --warm:#E0A6B4; --care:#7FA8A0;
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html,body{margin:0; padding:0; min-height:100%; background:#1B1322;}
+  body{color:var(--paper); font-family:Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; line-height:1.65; position:relative;}
+  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-color:#1B1322;
+    background-image:radial-gradient(120% 55% at 50% -6%, rgba(148,102,201,.30), transparent 60%), radial-gradient(140% 80% at 50% 108%, rgba(0,0,0,.45), transparent 55%);}
+  .wrap{max-width:560px; margin:0 auto; padding:0 20px 70px;}
+  .rise{opacity:1;}
+  @media (prefers-reduced-motion:no-preference){
+    .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
+    .rise.d1{animation-delay:.08s;} .rise.d2{animation-delay:.2s;} .rise.d3{animation-delay:.34s;}
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  header{padding:54px 0 8px; text-align:center;}
+  .mark{font-family:'Fraunces',serif; font-size:19px; letter-spacing:1px; color:var(--purple);}
+  .mark .dot{opacity:.55;}
+  .thesis{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,7.4vw,36px); line-height:1.4; margin:26px 0 0; color:var(--paper); overflow-wrap:break-word;}
+  .thesis em{font-style:italic; color:var(--purple); font-weight:500;}
+  .lede{color:#C8BBD0; font-size:15px; margin:20px auto 0; max-width:420px; text-align:center; line-height:1.75;}
+  .soft-div{width:38px; height:3px; border-radius:3px; background:var(--purple); opacity:.55; margin:38px auto;}
+  .kicker{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:0 0 16px; text-align:center;}
+  .room{background:var(--surface); border:1px solid var(--faint); border-radius:20px; padding:22px 20px; box-shadow:0 16px 44px rgba(0,0,0,.35);}
+  .ex-label{font-size:10.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); margin:0 0 8px;}
+  .ex-you{font-size:14.5px; color:var(--paper); opacity:.85; padding-left:14px; border-left:2px solid var(--faint); margin:0 0 22px; white-space:pre-wrap; line-height:1.7;}
+  .ex-obs{padding-left:14px; border-left:2px solid var(--purple);}
+  .ex-obs p{font-family:'Spectral',serif; font-size:15.5px; line-height:1.74; margin:0 0 12px; color:var(--paper);}
+  .ex-obs strong{font-weight:600;}
+  .ex-q{font-family:'Fraunces',serif; font-size:18px; line-height:1.45; margin:18px 0 0; color:var(--paper);}
+  .intake-h{font-family:'Fraunces',serif; font-size:22px; margin:0 0 6px; text-align:center; color:var(--paper);}
+  .intake-sub{color:var(--muted); font-size:13.5px; margin:0 0 18px; text-align:center; line-height:1.7;}
+  textarea{width:100%; min-height:140px; resize:vertical; background:var(--bg2); border:1px solid var(--faint); border-radius:14px; padding:15px 16px; color:var(--paper); font-family:inherit; font-size:16px; line-height:1.7; outline:none; transition:border-color .18s, box-shadow .18s;}
+  textarea::placeholder{color:var(--faint);}
+  textarea:focus{border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-soft);}
+  .send{margin-top:14px; width:100%; font-family:'Fraunces',serif; font-size:16px; font-weight:500; color:#1B1322; background:var(--purple); border:0; border-radius:12px; padding:14px; cursor:pointer; transition:filter .18s;}
+  .send:active{filter:brightness(.95);} .send:disabled{opacity:.45;}
+  .meta{font-size:12px; color:var(--muted); text-align:center; margin:10px 0 0;}
+
+  /* 结果区 */
+  .result{display:none; margin-top:18px;}
+  .result.show{display:block; animation:rise .5s ease both;}
+  .care{background:rgba(127,168,160,.1); border:1px solid var(--care); border-radius:14px; padding:14px 16px; margin-bottom:16px;}
+  .care h4{font-family:'Spectral',serif; font-size:14.5px; color:var(--care); margin:0 0 8px;}
+  .care div{font-size:13.5px; color:var(--paper); opacity:.9; line-height:1.7;}
+  .obs{padding-left:14px; border-left:2px solid var(--purple);}
+  .obs.carey{border-left-color:var(--care);}
+  .obs p{font-family:'Spectral',serif; font-size:15.5px; line-height:1.74; margin:0 0 12px; color:var(--paper); white-space:pre-wrap;}
+  .loading{display:none; align-items:center; gap:10px; color:var(--muted); font-size:14px; margin-top:16px;}
+  .loading.show{display:flex;}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--purple);animation:pulse 1.3s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.1);}}
+
+  /* 用完 / 转微信 */
+  .panel{display:none; margin-top:18px; background:var(--bg2); border:1px solid var(--purple); border-radius:16px; padding:20px; text-align:center;}
+  .panel.show{display:block;}
+  .panel h3{font-family:'Fraunces',serif; font-size:18px; margin:0 0 10px; color:var(--paper);}
+  .panel p{font-size:14px; color:var(--paper); opacity:.92; margin:0 0 10px; line-height:1.7;}
+  .wechat{font-family:'Fraunces',serif; font-size:20px; color:var(--purple); letter-spacing:.5px; margin:8px 0 14px;}
+  .qr{max-width:160px; border-radius:12px; display:block; margin:0 auto 14px;}
+
+  footer{margin-top:38px; color:#8b7c96; font-size:12px; line-height:1.75; text-align:center;}
+  footer .warm{color:var(--warm); opacity:.85;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark rise">Backhead<span class="dot"> · 脑后</span></div>
+    <h1 class="thesis rise d1">你一直在分析<em>他</em>。<br>你呢?</h1>
+    <p class="lede rise d2">那段聊天记录,你翻了一遍又一遍——他到底什么意思?是喜欢你,还是有别的意思?<br>你的心被他整个占满了。很重吧,也很累吧。<br>你看见了他,却始终没看见自己。<br>Backhead 想让你看见那个被你抛在脑后的自己——<br>不是"他为什么这么说",而是"我,为什么会这样"。</p>
+  </header>
+
+  <div class="soft-div rise d3"></div>
+
+  <section>
+    <p class="kicker">它会怎么回应你</p>
+    <div class="room">
+      <p class="ex-label">有人写下</p>
+      <p class="ex-you">我故意晾了他两小时才回消息,不能让他觉得我太好追。结果他立刻回了——那好,我差不多等个五分钟再回。</p>
+      <p class="ex-label">Backhead 看到</p>
+      <div class="ex-obs">
+        <p>你写的是一场胜利:你晾了他两小时,他立刻回了,这一局你赢了。可你赢完没有松一口气,而是马上盘算下一步——"再等五分钟回"。</p>
+        <p>"故意晾他"和"焦急地等他",其实花的是<strong>同一份心思</strong>,盯的是同一个人。你以为你在"收着、不好追",可你比谁都更密不透风地,把注意力全压在他身上。</p>
+        <p class="ex-q">你不是在谈恋爱。你是在打一场赢了也累、输了更疼的仗——而对面那个人,可能根本不知道有这场仗。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="soft-div"></div>
+
+  <section>
+    <h2 class="intake-h">换你试试</h2>
+    <p class="intake-sub">写下你正在反复琢磨的那件事——那段对话、那个没回的消息、那个想不通的人。</p>
+    <div class="room">
+      <textarea id="entry" placeholder="我最近一直在想…"></textarea>
+      <button class="send" id="send" disabled>把它发给 Backhead</button>
+      <p class="meta" id="meta"></p>
+
+      <div class="loading" id="loading"><span class="pulse"></span><span>在读你写的字…</span></div>
+
+      <div class="result" id="result">
+        <div class="care" id="care" style="display:none">
+          <h4>你不需要一个人扛</h4>
+          <div id="careBody"></div>
+        </div>
+        <p class="ex-label">Backhead 看到</p>
+        <div class="obs" id="obs"></div>
+      </div>
+
+      <div class="panel" id="panel">
+        <h3>想继续看见自己?</h3>
+        <p id="panelMsg">免费体验用完了。如果这击中了你,加我微信,我会用 Backhead 的方式,继续陪你把那个被你抛在脑后的自己看清楚。</p>
+        <div class="wechat" id="wechatId">微信号:在此填写</div>
+        <img class="qr" id="qr" alt="微信二维码" style="display:none" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>你写的每一个字都不会被外传。这是一个早期的小试验,谢谢你愿意把心里话交给它。</p>
+    <p class="warm">如果你正经历很难熬的时刻、甚至有伤害自己的念头,请先联系真人帮助:希望24热线 400-161-9995,或紧急拨打 120 / 110。你不必一个人扛。</p>
+  </footer>
+
+</div>
+
+<script>
+  // ───────── 配置 ─────────
+  var CONFIG = {
+    wechatId: "你的微信号",     // ← 改成你的微信号
+    qrImageUrl: "",            // ← 可选:二维码图片链接
+    freeLimit: 3               // ← 每个设备免费体验次数
+  };
+  // ─────────────────────────
+
+  var entry = document.getElementById('entry');
+  var sendBtn = document.getElementById('send');
+  var meta = document.getElementById('meta');
+  var loading = document.getElementById('loading');
+  var result = document.getElementById('result');
+  var obs = document.getElementById('obs');
+  var care = document.getElementById('care');
+  var careBody = document.getElementById('careBody');
+  var panel = document.getElementById('panel');
+
+  document.getElementById('wechatId').textContent = "微信号:" + CONFIG.wechatId;
+  if (CONFIG.qrImageUrl) { var qr = document.getElementById('qr'); qr.src = CONFIG.qrImageUrl; qr.style.display = 'block'; }
+
+  // 读/写"已用次数"(localStorage;读不到就当 0)
+  function used(){ try { return parseInt(localStorage.getItem('bh_used')||'0',10)||0; } catch(e){ return 0; } }
+  function bump(){ try { localStorage.setItem('bh_used', String(used()+1)); } catch(e){} }
+  function left(){ return Math.max(0, CONFIG.freeLimit - used()); }
+
+  function refreshMeta(){
+    var l = left();
+    meta.textContent = l>0 ? ('还可以免费体验 '+l+' 次') : '免费体验已用完';
+  }
+  refreshMeta();
+
+  entry.addEventListener('input', function(){ sendBtn.disabled = entry.value.trim().length === 0; });
+
+  function renderParas(container, text){
+    container.innerHTML = '';
+    text.split('\n').forEach(function(line){
+      line = line.trim(); if(!line) return;
+      var p = document.createElement('p'); p.textContent = line; container.appendChild(p);
+    });
+  }
+
+  sendBtn.addEventListener('click', async function(){
+    var text = entry.value.trim();
+    if(!text) return;
+
+    if(left() <= 0){ panel.classList.add('show'); panel.scrollIntoView({behavior:'smooth'}); return; }
+
+    sendBtn.disabled = true;
+    result.classList.remove('show');
+    panel.classList.remove('show');
+    loading.classList.add('show');
+
+    try{
+      var r = await fetch('/api/reflect', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ entry: text })
+      });
+      var data = await r.json();
+      loading.classList.remove('show');
+      if(!r.ok){ meta.textContent = data.error || '出了点小问题,稍后再试。'; sendBtn.disabled=false; return; }
+
+      // 危机资源卡
+      if(data.crisis && data.resources){
+        care.style.display='block';
+        careBody.innerHTML = data.resources.split('\n').map(function(s){return s.replace(/^- /,'');}).join('<br>');
+        document.getElementById('obs').classList.add('carey');
+      } else {
+        care.style.display='none';
+        document.getElementById('obs').classList.remove('carey');
+      }
+
+      renderParas(obs, data.reflection || '');
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth', block:'start'});
+
+      bump(); refreshMeta();
+      if(left() <= 0){ setTimeout(function(){ panel.classList.add('show'); }, 600); }
+    }catch(e){
+      loading.classList.remove('show');
+      meta.textContent = '网络不太顺,过一会儿再试一次。';
+    }
+    sendBtn.disabled = false;
+  });
+</script>
+</body>
+</html>
